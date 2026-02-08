@@ -7,12 +7,14 @@ import {
 } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { LinkPreview } from "@/components/ui/link-preview";
 
 interface ContentCardProps {
   title: string;
   description?: string;
   type: "image" | "webpage" | "youtube" | "document" | "folder";
   thumbnail?: string;
+  url?: string;
   date?: string;
   author?: {
     name: string;
@@ -116,13 +118,14 @@ function WebpageLayout({
   title,
   description,
   thumbnail,
+  url,
   date,
   author,
   tags = [],
   className,
 }: ContentCardProps) {
   const displayTags = tags.slice(0, 2);
-  return (
+  const content = (
     <div
       className={cn(
         "group relative flex h-96 flex-col overflow-hidden rounded-2xl border border-border bg-card cursor-pointer",
@@ -180,6 +183,16 @@ function WebpageLayout({
       </div>
     </div>
   );
+
+  if (url) {
+    return (
+      <LinkPreview url={url}>
+        {content}
+      </LinkPreview>
+    );
+  }
+
+  return content;
 }
 
 // -------------------------------------------------------------------
@@ -188,13 +201,14 @@ function WebpageLayout({
 
 function YouTubeDefaultLayout({
   title,
+  url,
   date,
   author,
   tags = [],
   className,
 }: ContentCardProps) {
   const displayTags = tags.slice(0, 2);
-  return (
+  const content = (
     <div
       className={cn(
         "group flex items-center gap-4 overflow-hidden rounded-2xl border border-border bg-card px-4 py-4 cursor-pointer transition-colors hover:bg-accent/50",
@@ -233,6 +247,16 @@ function YouTubeDefaultLayout({
       {displayTags.length > 0 && <TagList tags={displayTags} />}
     </div>
   );
+
+  if (url) {
+    return (
+      <LinkPreview url={url}>
+        {content}
+      </LinkPreview>
+    );
+  }
+
+  return content;
 }
 
 // -------------------------------------------------------------------
@@ -242,10 +266,11 @@ function YouTubeDefaultLayout({
 function YouTubeStackedLayout({
   title,
   thumbnail,
+  url,
   date,
   className,
 }: ContentCardProps) {
-  return (
+  const content = (
     <div
       className={cn(
         "group flex flex-col overflow-hidden rounded-2xl border border-border bg-card cursor-pointer transition-colors hover:bg-accent/50",
@@ -283,6 +308,16 @@ function YouTubeStackedLayout({
       </div>
     </div>
   );
+
+  if (url) {
+    return (
+      <LinkPreview url={url}>
+        {content}
+      </LinkPreview>
+    );
+  }
+
+  return content;
 }
 
 // -------------------------------------------------------------------

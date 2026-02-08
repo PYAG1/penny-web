@@ -127,6 +127,7 @@ function cardProps(item: Content) {
     type: item.type,
     title: item.title,
     thumbnail: item.imageUrl || undefined,
+    url: item.url || undefined,
     date: moment(item.createdAt).format("MMM D"),
     author: item.metadata?.channel
       ? {
